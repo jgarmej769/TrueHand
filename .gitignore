@@ -1,0 +1,25 @@
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Certificados SSL y claves privadas
+/certs/
+*.pem
+*.key
+
+# Credenciales de Certbot y Dynu
+/certbot/dynu-credentials.ini
+
+# Dependencias de Laravel y Node.js
+/app/vendor/
+/app/node_modules/
+
+# Archivos generados
+/app/public/build/
+/app/public/hot
+/app/database/*.sqlite
+*.log
+
+# Repositorio de ejemplo
+/ejemploGitProyecto/

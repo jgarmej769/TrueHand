@@ -1,0 +1,64 @@
+services:
+  # Define el servicio web
+  web:
+    build: .
+    container_name: webserver
+    restart: always
+    volumes:
+      - ./app:/var/www/html
+      - ./certs:/etc/letsencrypt:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - web_network
+
+  # Define el servicio de BD (PostgreSQL 18)
+  db:
+    image: postgres
+    container_name: database
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - database_data:/var/lib/postgresql
+    networks:
+      - web_network
+    restart: always
+
+  # 3.2 Contenedor para la gestión web de BD con CloudBeaver
+  cloudbeaver:
+    image: dbeaver/cloudbeaver
+    container_name: dbeaver
+    ports:
+      - "8082:8978"
+    volumes:
+      - dbeaver_data:/opt/cloudbeaver/workspace
+    networks:
+      - web_network
+    restart: always
+   # Define el servicio de Frontend (Node.js + Vite)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    container_name: frontend_vite
+    volumes:
+      - ./app:/var/www/html
+    ports:
+      - "5173:5173"
+    networks:
+      - web_network
+    restart: always
+    command: sh -c "npm install && npm run build && tail -f /dev/null"  
+
+volumes:
+  database_data:
+  dbeaver_data:
+
+networks:
+  web_network:
+    driver: bridge
+
+
