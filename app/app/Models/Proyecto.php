@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 #[Table('proyectos')]
 #[Fillable([
@@ -28,5 +29,15 @@ class Proyecto extends Model
     public function cliente(): BelongsTo
     {
         return $this->belongsTo(Usuario::class, 'cliente_id');
+    }
+
+    public function desarrolladores(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Usuario::class,
+            'proyecto_usuario',
+            'proyecto_id',
+            'usuario_id'
+        )->withTimestamps();
     }
 }
