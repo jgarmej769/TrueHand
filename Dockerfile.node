@@ -1,9 +1,11 @@
-FROM node:20-alpine
+# 1. Imagen base de Node.js
+FROM node:24-alpine
 
+# 2. Directorio de trabajo
 WORKDIR /var/www/html
 
-# Exponemos el puerto por defecto que usa Vite
+# 3. Puerto de Vite
 EXPOSE 5173
 
-# Comando por defecto para instalar y levantar Vite en desarrollo
-CMD npm install && npm run dev -- --host
+# 4. Iniciar Vite en desarrollo
+CMD ["sh", "-c", "npm install && npm run dev -- --host 0.0.0.0"]
