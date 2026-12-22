@@ -37,4 +37,8 @@ class Usuario extends Authenticatable
     {
         return $this->hasMany(Proyecto::class, 'cliente_id');
     }
+    public function solicitudesCambio(): HasMany
+    {
+    return $this->hasMany(SolicitudCambio::class, 'solicitante_id');
+    }
 }

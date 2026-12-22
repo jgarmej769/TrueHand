@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Models;
-
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -28,5 +28,9 @@ class Proyecto extends Model
     public function cliente(): BelongsTo
     {
         return $this->belongsTo(Usuario::class, 'cliente_id');
+    }
+    public function solicitudesCambio(): HasMany
+    {
+    return $this->hasMany(SolicitudCambio::class, 'proyecto_id');
     }
 }
