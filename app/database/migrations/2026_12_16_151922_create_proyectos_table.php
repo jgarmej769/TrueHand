@@ -23,7 +23,9 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        DB::statement('ALTER TABLE proyectos ADD CONSTRAINT proyectos_presupuesto_positivo CHECK (presupuesto_inicial >= 0)');
+	if (DB::getDriverName() === 'pgsql') {
+    		DB::statement('ALTER TABLE proyectos ADD CONSTRAINT proyectos_presupuesto_positivo CHECK (presupuesto_inicial >= 0)');
+	}
     }
 
     public function down(): void
