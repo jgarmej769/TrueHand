@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProyectoController;
+use App\Http\Controllers\SolicitudCambioController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,6 +17,9 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('proyectos', ProyectoController::class)
         ->parameters(['proyectos' => 'proyecto']);
+
+    Route::resource('solicitudes-cambio', SolicitudCambioController::class)
+        ->parameters(['solicitudes-cambio' => 'solicitudCambio']);
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

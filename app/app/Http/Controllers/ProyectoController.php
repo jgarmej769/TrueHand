@@ -77,6 +77,11 @@ class ProyectoController extends Controller
                 ->with('error', 'No se puede eliminar un proyecto con desarrolladores asignados.');
         }
 
+        if ($proyecto->solicitudesCambio()->exists()) {
+            return redirect()->route('proyectos.index')
+                ->with('error', 'No se puede eliminar un proyecto con solicitudes de cambio.');
+        }
+
         $proyecto->delete();
 
         return redirect()->route('proyectos.index')

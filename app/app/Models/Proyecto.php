@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Table('proyectos')]
 #[Fillable([
@@ -39,5 +40,10 @@ class Proyecto extends Model
             'proyecto_id',
             'usuario_id'
         )->withTimestamps();
+    }
+
+    public function solicitudesCambio(): HasMany
+    {
+        return $this->hasMany(SolicitudCambio::class, 'proyecto_id');
     }
 }

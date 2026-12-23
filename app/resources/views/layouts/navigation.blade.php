@@ -19,6 +19,10 @@
                     <x-nav-link :href="route('proyectos.index')" :active="request()->routeIs('proyectos.*')">
                         {{ __('Proyectos') }}
                     </x-nav-link>
+
+                    <x-nav-link :href="route('solicitudes-cambio.index')" :active="request()->routeIs('solicitudes-cambio.*')">
+                        {{ __('Solicitudes de cambio') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -77,6 +81,10 @@
 
             <x-responsive-nav-link :href="route('proyectos.index')" :active="request()->routeIs('proyectos.*')">
                 {{ __('Proyectos') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('solicitudes-cambio.index')" :active="request()->routeIs('solicitudes-cambio.*')">
+                {{ __('Solicitudes de cambio') }}
             </x-responsive-nav-link>
         </div>
 

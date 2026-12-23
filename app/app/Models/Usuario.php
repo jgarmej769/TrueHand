@@ -43,4 +43,9 @@ class Usuario extends Authenticatable
             'proyecto_id'
         )->withTimestamps();
     }
+
+    public function solicitudesCambio(): HasMany
+    {
+        return $this->hasMany(SolicitudCambio::class, 'solicitante_id');
+    }
 }
